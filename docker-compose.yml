@@ -1,0 +1,12 @@
+services:
+  flask-api:
+    build: .
+    
+    volumes: 
+      - .:/code
+    ports:
+      - "5000:5000"
+    
+    environment:
+      - FLASK_ENV=development
+    

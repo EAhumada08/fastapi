@@ -1,12 +1,24 @@
 FROM python:3.11-slim
 
+
+ARG HOST_UID=1000
+ARG HOST_GID=1000
+
+RUN apt update && apt install -y \
+git \
+sudo \
+&& rm -rf /var/lib/apt/lists/*
+
+RUN groupadd -g ${HOST_GID} developer && \
+useradd -u ${HOST_UID} -g ${HOST_GID} -m developer && \
+echo 'developer ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+
+USER developer
 WORKDIR /code
-
-RUN apt update && apt install git -y
-
 COPY requirements.txt .
-
 RUN pip install --no-cache-dir -r requirements.txt
+
+ENV PATH="/home/developer/.local/bin:${PATH}"
 
 COPY . .
 
